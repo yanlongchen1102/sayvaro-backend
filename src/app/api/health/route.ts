@@ -1,0 +1,1 @@
+import { NextResponse } from "next/server"; export const runtime="nodejs"; export async function GET(){return NextResponse.json({ok:true,providers:{elevenlabs:Boolean(process.env.ELEVENLABS_API_KEY),llm:Boolean(process.env.LLM_BASE_URL&&process.env.LLM_API_KEY&&process.env.LLM_MODEL)}})}

@@ -1,0 +1,56 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "vox-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-10-26",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "workers_dev": true,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "vox",
+      "database_id": "b9af2991-7688-4b0c-a462-d1fc7bcf581a",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "AUDIO",
+      "bucket_name": "vox-audio"
+    }
+  ],
+  "workflows": [
+    {
+      "binding": "JOBS",
+      "name": "vox-jobs",
+      "class_name": "AudioWorkflow"
+    }
+  ],
+  "triggers": {
+    "crons": [
+      "*/10 * * * *"
+    ]
+  },
+  "vars": {
+    "APPLE_CLIENT_ID": "com.yanlongchen.VoxPolishiOS",
+    "APPLE_TEAM_ID": "AKDDZQLVBL",
+    "APPLE_KEY_ID": "L26YPVX44Q",
+    "PRODUCTS_JSON": "{\"com.yanlongchen.voxpolish.weekly\":{\"units\":30000,\"label\":\"Weekly\"}}",
+    "TTS_MODEL": "eleven_v4",
+    "EXAMPLE_VOICES_JSON": "[{\"id\":\"c5c3ecc9-5cd5-5e2d-be58-e60bfe83c935\",\"name\":\"Sarah\",\"providerId\":\"EXAVITQu4vr4xnSDxMaL\",\"previewURL\":\"https://storage.googleapis.com/eleven-public-prod/premade/voices/EXAVITQu4vr4xnSDxMaL/01a3e33c-6e99-4ee7-8543-ff2216a32186.mp3\",\"description\":\"Mature, reassuring, confident\",\"gender\":\"female\",\"accent\":\"American\",\"tags\":[\"narration\",\"conversational\"]},{\"id\":\"3d1f5ebe-f1bd-51ba-875c-6bfa57e35268\",\"name\":\"Jessica\",\"providerId\":\"cgSgspJ2msm6clMCkdW9\",\"previewURL\":\"https://storage.googleapis.com/eleven-public-prod/premade/voices/cgSgspJ2msm6clMCkdW9/56a97bf8-b69b-448f-846c-c3a11683d45a.mp3\",\"description\":\"Playful, bright, warm\",\"gender\":\"female\",\"accent\":\"American\",\"tags\":[\"conversational\",\"social\"]},{\"id\":\"860d878a-e72b-5e48-9dca-aa6363052d40\",\"name\":\"Matilda\",\"providerId\":\"XrExE9yKIg1WjnnlVkGX\",\"previewURL\":\"https://storage.googleapis.com/eleven-public-prod/premade/voices/XrExE9yKIg1WjnnlVkGX/b930e18d-6b4d-466e-bab2-0ae97c6d8535.mp3\",\"description\":\"Knowledgeable, professional\",\"gender\":\"female\",\"accent\":\"American\",\"tags\":[\"education\",\"narration\"]},{\"id\":\"58e89f8f-6a15-5e40-a5d9-1da6357d7bb9\",\"name\":\"Alice\",\"providerId\":\"Xb7hH8MSUJpSbSDYk0k2\",\"previewURL\":\"https://storage.googleapis.com/eleven-public-prod/premade/voices/Xb7hH8MSUJpSbSDYk0k2/d10f7534-11f6-41fe-a012-2de1e482d336.mp3\",\"description\":\"Clear, engaging educator\",\"gender\":\"female\",\"accent\":\"British\",\"tags\":[\"education\"]},{\"id\":\"bda2e2ad-081f-5585-8941-2544cd38a310\",\"name\":\"Laura\",\"providerId\":\"FGY2WhTYpPnrIDTdsKH5\",\"previewURL\":\"https://api.us.elevenlabs.io/v1/voices/FGY2WhTYpPnrIDTdsKH5/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJwcmVtYWRlIiwiZmlsZW5hbWUiOiI2NzM0MTc1OS1hZDA4LTQxYTUtYmU2ZS1kZTEyZmU0NDg2MTgubXAzIiwidGltZXN0YW1wIjoxNzk1NjMzMjAwMDAwMDAwfQ%3D%3D\",\"description\":\"Enthusiastic, quirky\",\"gender\":\"female\",\"accent\":\"American\",\"tags\":[\"social\"]},{\"id\":\"79752faa-9ba3-502e-b5a5-4bc3fbcc0f09\",\"name\":\"River\",\"providerId\":\"SAz9YHcvj6GT2YYXdXww\",\"previewURL\":\"https://storage.googleapis.com/eleven-public-prod/premade/voices/SAz9YHcvj6GT2YYXdXww/e6c95f0b-2227-491a-b3d7-2249240decb7.mp3\",\"description\":\"Relaxed, neutral, informative\",\"gender\":\"neutral\",\"accent\":\"American\",\"tags\":[\"conversational\",\"narration\"]},{\"id\":\"3d6c2bc4-5fa6-5351-a179-cffb3806d78d\",\"name\":\"George\",\"providerId\":\"JBFqnCBsd6RMkjVDRZzb\",\"previewURL\":\"https://api.us.elevenlabs.io/v1/voices/JBFqnCBsd6RMkjVDRZzb/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJwcmVtYWRlIiwiZmlsZW5hbWUiOiJlNjIwNmQxYS0wNzIxLTQ3ODctYWFmYi0wNmE2ZTcwNWNhYzUubXAzIiwidGltZXN0YW1wIjoxNzk1NjMzMjAwMDAwMDAwfQ%3D%3D\",\"description\":\"Warm, captivating storyteller\",\"gender\":\"male\",\"accent\":\"British\",\"tags\":[\"narration\"]},{\"id\":\"de4d36ba-81e5-5cbc-9a9a-19439e1ecc19\",\"name\":\"Brian\",\"providerId\":\"nPczCjzI2devNBz1zQrb\",\"previewURL\":\"https://api.us.elevenlabs.io/v1/voices/nPczCjzI2devNBz1zQrb/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJwcmVtYWRlIiwiZmlsZW5hbWUiOiIyZGQzZTcyYy00ZmQzLTQyZjEtOTNlYS1hYmM1ZDRlNWFhMWQubXAzIiwidGltZXN0YW1wIjoxNzk1NjMzMjAwMDAwMDAwfQ%3D%3D\",\"description\":\"Deep, resonant, comforting\",\"gender\":\"male\",\"accent\":\"American\",\"tags\":[\"narration\"]},{\"id\":\"41b3273c-a88a-5ec5-bb6d-ff5dc8b5691a\",\"name\":\"Eric\",\"providerId\":\"cjVigY5qzO86Huf0OWal\",\"previewURL\":\"https://storage.googleapis.com/eleven-public-prod/premade/voices/cjVigY5qzO86Huf0OWal/d098fda0-6456-4030-b3d8-63aa048c9070.mp3\",\"description\":\"Smooth, trustworthy\",\"gender\":\"male\",\"accent\":\"American\",\"tags\":[\"conversational\",\"education\"]},{\"id\":\"7b95d34a-f1e8-55f5-82f0-5da267990073\",\"name\":\"Will\",\"providerId\":\"bIHbv24MWmeRgasZH58o\",\"previewURL\":\"https://storage.googleapis.com/eleven-public-prod/premade/voices/bIHbv24MWmeRgasZH58o/8caf8f3d-ad29-4980-af41-53f20c72d7a4.mp3\",\"description\":\"Relaxed optimist\",\"gender\":\"male\",\"accent\":\"American\",\"tags\":[\"conversational\",\"social\"]},{\"id\":\"8a2a9355-9e72-5d85-b654-be45e2e7b8b7\",\"name\":\"Liam\",\"providerId\":\"TX3LPaxmHKxFdv7VOQHJ\",\"previewURL\":\"https://storage.googleapis.com/eleven-public-prod/premade/voices/TX3LPaxmHKxFdv7VOQHJ/63148076-6363-42db-aea8-31424308b92c.mp3\",\"description\":\"Energetic social media creator\",\"gender\":\"male\",\"accent\":\"American\",\"tags\":[\"social\"]},{\"id\":\"daaf4b81-3853-5d9e-a718-968d8b799667\",\"name\":\"Bill\",\"providerId\":\"pqHfZKP75CvOlQylNhV4\",\"previewURL\":\"https://storage.googleapis.com/eleven-public-prod/premade/voices/pqHfZKP75CvOlQylNhV4/d782b3ff-84ba-4029-848c-acf01285524d.mp3\",\"description\":\"Wise, mature, balanced\",\"gender\":\"male\",\"accent\":\"American\",\"tags\":[\"narration\"]}]",
+    "MAX_UPLOAD_BYTES": "10485760",
+    "DAILY_UNIT_LIMIT": "1000000",
+    "MAX_PERSONAL_VOICES": "2",
+    "RESULT_RETENTION_HOURS": "72",
+    "REVENUECAT_ENTITLEMENT_ID": "voxpolish_pro",
+    "FREE_CREDITS": "3000",
+    "DISABLED_JOB_KINDS": "isolate,clone",
+    "TESTING_UNLIMITED": "false"
+  },
+  "observability": {
+    "enabled": true
+  },
+  "preview_urls": false
+}

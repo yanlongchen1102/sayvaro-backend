@@ -1,0 +1,14 @@
+# Never commit .dev.vars or put these keys in the App.
+ELEVENLABS_API_KEY=
+LLM_BASE_URL=
+LLM_API_KEY=
+LLM_MODEL=
+# Full PEM contents of the Sign in with Apple .p8, not a filesystem path.
+# Use a quoted value with escaped newlines: "-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----"
+APPLE_PRIVATE_KEY=
+# Generate with openssl rand -hex 32. Used to encrypt Apple's refresh tokens at rest.
+TOKEN_ENCRYPTION_KEY=
+# RevenueCat v1 secret API key, server only.
+REVENUECAT_SECRET_API_KEY=
+# Exact Authorization header configured in the RevenueCat webhook dashboard (e.g. Bearer <random secret>).
+REVENUECAT_WEBHOOK_AUTH=

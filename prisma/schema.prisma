@@ -1,0 +1,91 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url = env("DATABASE_URL")
+}
+
+model Project {
+  id String @id @default(uuid())
+  name String
+  originalText String @default("")
+  optimizedText String @default("")
+  emotionText String @default("")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  generations Generation[]
+  revisions TextRevision[]
+}
+model TextRevision {
+  id String @id @default(uuid())
+  projectId String
+  kind String
+  content String
+  createdAt DateTime @default(now())
+  project Project @relation(fields:[projectId], references:[id], onDelete: Cascade)
+  @@index([projectId, createdAt])
+}
+model UserVoice {
+  id String @id @default(uuid())
+  userId String
+  name String
+  description String?
+  provider String @default("elevenlabs")
+  providerVoiceId String? @unique
+  cloneType String @default("instant")
+  source String @default("created")
+  status String @default("CREATING")
+  requiresVerification Boolean @default(false)
+  isDefault Boolean @default(false)
+  consentAt DateTime?
+  consentVersion String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  deletedAt DateTime?
+  @@index([userId])
+}
+model Generation {
+  id String @id @default(uuid())
+  projectId String
+  userVoiceId String?
+  sourceText String
+  inputText String
+  voiceId String
+  voiceName String?
+  modelId String
+  voiceSettingsJson String?
+  emotionEnabled Boolean @default(false)
+  status String
+  audioPath String?
+  durationSeconds Float?
+  processingMs Int?
+  errorMessage String?
+  rating Int?
+  notes String?
+  createdAt DateTime @default(now())
+  project Project @relation(fields:[projectId], references:[id], onDelete: Cascade)
+  @@index([projectId, createdAt])
+}
+model AppSetting {
+  key String @id
+  value String
+  updatedAt DateTime @updatedAt
+}
+model UsageEvent {
+  id String @id @default(uuid())
+  userId String
+  provider String
+  operation String
+  projectId String?
+  generationId String?
+  modelId String?
+  inputCharacters Int?
+  outputCharacters Int?
+  audioDurationSeconds Float?
+  estimatedCostUsd Float?
+  actualCostUsd Float?
+  status String
+  createdAt DateTime @default(now())
+}

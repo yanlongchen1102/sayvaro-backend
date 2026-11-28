@@ -1,0 +1,4 @@
+import { z } from "zod";
+import { NextRequest, NextResponse } from "next/server"; import { db } from "@/lib/db"; import { apiError } from "@/lib/errors";
+export async function GET(){try{const rows=await db.appSetting.findMany();return NextResponse.json({values:Object.fromEntries(rows.map(x=>[x.key,x.value])),providers:{elevenlabs:Boolean(process.env.ELEVENLABS_API_KEY),llm:Boolean(process.env.LLM_BASE_URL&&process.env.LLM_API_KEY&&process.env.LLM_MODEL)}})}catch(e){return apiError(e)}}
+export async function PATCH(req:NextRequest){try{const values=z.record(z.string().min(1).max(100),z.string().max(10000)).parse(await req.json());const strings=Object.entries(values).filter((entry):entry is [string,string]=>typeof entry[1]==="string");await db.$transaction(strings.map(([key,value])=>db.appSetting.upsert({where:{key},create:{key,value},update:{value}})));return NextResponse.json({ok:true});}catch(e){return apiError(e)}}

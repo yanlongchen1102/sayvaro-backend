@@ -1,0 +1,5 @@
+import { z } from "zod";
+import { NextRequest, NextResponse } from "next/server"; import { db } from "@/lib/db"; import { apiError, AppError } from "@/lib/errors";
+export async function GET(_:NextRequest,{params}:{params:Promise<{id:string}>}){try{const item=await db.generation.findUnique({where:{id:(await params).id}});if(!item)throw new AppError(404,"Generation not found.");return NextResponse.json(item);}catch(e){return apiError(e)}}
+export async function PATCH(req:NextRequest,{params}:{params:Promise<{id:string}>}){try{const body=z.object({rating:z.number().int().min(1).max(5).optional(),notes:z.string().max(10000).optional()}).refine(value=>value.rating!==undefined||value.notes!==undefined,"Supply a rating or notes.").parse(await req.json());return NextResponse.json(await db.generation.update({where:{id:(await params).id},data:{rating:body.rating,notes:body.notes}}));}catch(e){return apiError(e)}}
+export async function DELETE(_:NextRequest,{params}:{params:Promise<{id:string}>}){try{await db.generation.delete({where:{id:(await params).id}});return new NextResponse(null,{status:204});}catch(e){return apiError(e)}}

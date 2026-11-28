@@ -1,0 +1,14 @@
+node_modules
+.next
+.env
+data/
+*.db
+*.db-journal
+
+.next-dev
+
+**/.dev.vars
+**/.wrangler
+**/node_modules
+.pnpm-store/
+.DS_Store

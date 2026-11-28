@@ -1,0 +1,3 @@
+import { z } from "zod"; import { scriptText } from "@/lib/validation";
+import { NextRequest, NextResponse } from "next/server"; import { directEmotion, stripTags } from "@/lib/providers/llm"; import { apiError, AppError } from "@/lib/errors";
+export async function POST(req:NextRequest){try{const {text,intensity}=z.object({text:scriptText,intensity:z.enum(["subtle","natural","expressive"]).default("natural")}).parse(await req.json());const emotionText=await directEmotion(text,intensity);if(stripTags(text)!==stripTags(emotionText))throw new AppError(422,"The emotion draft changes script words. Review it manually; the original has not been replaced.");return NextResponse.json({text:emotionText});}catch(e){return apiError(e)}}
